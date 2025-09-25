@@ -21,7 +21,7 @@ class HeuristicMusicDiscovery(private val service: MusicDiscoveryService) {
         com.foxy.player.music.network.MusicDiscoveryLogger.logUiDataFlow("HeuristicMusicDiscovery", "UI", "songs", 0)
 
         try {
-            val allFiles = listAllFilesRecursively("/")
+            val allFiles = listAllFilesRecursively("/My Music")
             val songs = allFiles.filter { f -> f.lowercase().substringAfterLast('.', "") in AUDIO_EXTS }
                 .map { path ->
                     val name = path.substringAfterLast('/')
